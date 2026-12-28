@@ -1,6 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { aparelhoModesto } from "@/animacoes/aparelho";
+
+// Num aparelho modesto toca um filme por vez, e ele espera a rolagem parar: decodificar vídeo rolando trava a página.
+let emCartaz: HTMLVideoElement | null = null;
+let rolando: ReturnType<typeof setTimeout> | undefined;
+
+function aoRolar() {
+  emCartaz?.pause();
+  clearTimeout(rolando);
+  rolando = setTimeout(() => {
+    rolando = undefined;
+    emCartaz?.play().catch(() => {});
+  }, 180);
+}
 
 /**
  * Loop curto e mudo. O arquivo só é pedido quando o quadro chega perto da tela,
@@ -33,7 +47,7 @@ export function Filme({
     const v = ref.current;
     if (!v) return;
     const chega = new IntersectionObserver(([e]) => e.isIntersecting && setPerto(true), { rootMargin: "60% 60%" });
-    const aparece = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { threshold: 0.15 });
+    const aparece = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { threshold: 0.35 });
     chega.observe(v);
     aparece.observe(v);
     return () => {
@@ -46,8 +60,17 @@ export function Filme({
     const v = ref.current;
     if (!v || !perto) return;
     const parado = pausado ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (visivel && ativo && !parado) v.play().catch(() => setPausado(true));
-    else v.pause();
+    if (visivel && ativo && !parado) {
+      if (aparelhoModesto()) {
+        if (emCartaz !== v) emCartaz?.pause();
+        emCartaz = v;
+        window.addEventListener("scroll", aoRolar, { passive: true });
+      }
+      if (!rolando) v.play().catch((e: DOMException) => e.name !== "AbortError" && setPausado(true));
+    } else v.pause();
+    return () => {
+      if (emCartaz === v) emCartaz = null;
+    };
   }, [perto, visivel, ativo, pausado]);
 
   const [tocando, setTocando] = useState(false);

@@ -527,3 +527,11 @@ html.ja-abriu {
     }
   }
 }
+
+/* Camadas que seguem a rolagem: já nascem separadas, sem repintar a cada quadro. */
+[data-capa="midia"],
+[data-capa="texto"],
+[data-flutua],
+[data-filme] {
+  will-change: transform;
+}

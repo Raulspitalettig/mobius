@@ -13,7 +13,9 @@ export const marca = {
   pagamentos: ["American Express", "Visa", "Mastercard", "Elo", "Pix", "Boleto"],
 } as const;
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const dominioVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (dominioVercel ? `https://${dominioVercel}` : "http://localhost:3000");
 
 export function linkWhatsapp(mensagem = "Olá! Vim pelo site e gostaria de saber mais sobre os relógios Mobius.") {
   return `https://wa.me/${marca.whatsapp}?text=${encodeURIComponent(mensagem)}`;

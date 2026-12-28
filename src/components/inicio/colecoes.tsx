@@ -38,7 +38,8 @@ export function Colecoes() {
             className="min-w-0 basis-0 [transition:flex-grow_0.9s_var(--ease-saida),clip-path_1.3s_var(--ease-saida)_var(--atraso)]!"
           >
             <Link href={`/relogios?colecao=${c.id}`} onPointerEnter={() => setAberta(i)} onFocus={() => setAberta(i)} className="group relative block size-full overflow-hidden bg-painel">
-              <Foto imagem={c.capa} sizes="50vw" className={`absolute inset-0 size-full object-cover ${foco[c.id]} transition-[filter,scale] duration-1200 ease-saida ${i === aberta ? "scale-103" : "brightness-[.55] saturate-[.7]"}`} />
+              <Foto imagem={c.capa} sizes="50vw" className={`absolute inset-0 size-full object-cover ${foco[c.id]} transition-[scale] duration-1200 ease-saida ${i === aberta ? "scale-103" : ""}`} />
+              <span className={`absolute inset-0 bg-noite transition-opacity duration-1200 ease-saida ${i === aberta ? "opacity-0" : "opacity-50"}`} />
               <span className={`absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-noite/90 to-transparent transition-opacity duration-700 ${i === aberta ? "opacity-100" : "opacity-60"}`} />
               <span className="absolute inset-x-0 bottom-0 block p-6 xl:p-8">
                 <span className={`font-titulo block whitespace-nowrap transition-[font-size] duration-700 ease-saida ${i === aberta ? "text-[clamp(2.25rem,3.6vw,3.75rem)]" : "text-[clamp(1.125rem,1.5vw,1.5rem)]"} leading-tight`}>{c.nome}</span>

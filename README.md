@@ -23,7 +23,7 @@ O site abre em http://localhost:3000.
 
 ### Antes de publicar
 
-Copie `.env.example` para `.env.local` e defina o domínio antes do `build`. Ele alimenta os endereços canônicos, o Open Graph e o sitemap. Sem ele, esses endereços apontam para `localhost`.
+Copie `.env.example` para `.env.local` e defina o domínio antes do `build`. Ele alimenta os endereços canônicos, o Open Graph e o sitemap. Sem ele, a Vercel usa o domínio de produção do projeto; em outra hospedagem, esses endereços apontam para `localhost`.
 
 ## Tecnologia
 

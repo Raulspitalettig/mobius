@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { aparelhoModesto } from "./aparelho";
 
 /** Revela os elementos `[data-r]` uma única vez, inclusive os que entram depois na página. */
 function useRevelacoes(rota: string) {
@@ -27,11 +28,11 @@ function useRevelacoes(rota: string) {
   }, [rota]);
 }
 
-/** Lenis só em ponteiro fino: no toque, a rolagem nativa do aparelho é melhor. */
+/** Lenis só em ponteiro fino e com folga de CPU: no resto, a rolagem nativa é mais fluida. */
 function useRolagemSuave() {
   useEffect(() => {
     const fino = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
-    if (!fino.matches) return;
+    if (!fino.matches || aparelhoModesto()) return;
     let desligar: (() => void) | undefined;
     let vivo = true;
 

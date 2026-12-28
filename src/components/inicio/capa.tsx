@@ -61,7 +61,7 @@ export function Capa() {
     <section ref={raiz} aria-label="Apresentação" className="relative h-[calc(100svh-var(--barra))] min-h-136 overflow-hidden lg:min-h-160">
       <div className="absolute top-0 right-0 bottom-68 w-full lg:bottom-0 lg:w-[57vw]" data-capa="midia">
         <div className="capa-luz size-full">
-          <div data-capa="camera" className="absolute -inset-5 [mask-image:linear-gradient(to_top,transparent_3%,#000_40%)] lg:[mask-image:linear-gradient(to_right,transparent,#000_38%)]">
+          <div data-capa="camera" className="absolute -inset-5 overflow-hidden after:absolute after:inset-0 after:bg-[linear-gradient(to_top,var(--color-noite)_3%,transparent_40%)] lg:after:bg-[linear-gradient(to_right,var(--color-noite),transparent_38%)]">
             {cenas.map((c, i) => (
               <div key={c.nome} data-ativa={i === cena} className="capa-cena absolute inset-0">
                 <Foto imagem={c.foto} sizes="(min-width: 64rem) 57vw, 100vw" prioridade={i === 0} alt={i === 0 ? c.foto.alt : ""} className="absolute inset-0 size-full object-cover" />
