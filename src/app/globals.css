@@ -1,0 +1,529 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta medida na referência visual: preto azulado, marfim e champanhe. */
+  --color-noite: #060709;
+  --color-painel: #0e1012;
+  --color-painel-2: #16181b;
+  --color-fio: #2a2c2f;
+  --color-marfim: #f1ece4;
+  --color-cinza: #a8a29a;
+  --color-champanhe: #ccbfae;
+  --color-champanhe-claro: #ded3c4;
+  --color-tinta: #14120f;
+
+  --font-titulo: var(--fonte-titulo), "Times New Roman", serif;
+  --font-texto: var(--fonte-texto), system-ui, sans-serif;
+
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cortina: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  --margem: clamp(1.25rem, 4vw, 4.5rem);
+  --secao: clamp(6rem, 13vw, 13rem);
+  --barra: 0px;
+}
+
+@media (max-width: 63.99rem) {
+  :root {
+    --barra: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-noite);
+    color: var(--color-marfim);
+    font-family: var(--font-texto);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #4a4640 var(--color-noite);
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: var(--barra);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 400;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champanhe);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-champanhe);
+    color: var(--color-tinta);
+  }
+}
+
+@utility miolo {
+  padding-inline: var(--margem);
+}
+
+@utility titulo-g {
+  font-family: var(--font-titulo);
+  font-size: clamp(2.125rem, 5vw, 5rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+
+@utility titulo-m {
+  font-family: var(--font-titulo);
+  font-size: clamp(1.625rem, 2.7vw, 2.625rem);
+  line-height: 1.14;
+}
+
+@utility sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 0.4s var(--ease-saida),
+    scale 0.2s var(--ease-saida);
+
+  &:active {
+    scale: 0.98;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-saida);
+  }
+
+  & .seta {
+    transition: transform 0.6s var(--ease-saida);
+  }
+}
+
+.botao-linha {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+  &::before {
+    background: var(--color-champanhe);
+  }
+}
+
+.botao-cheio {
+  background: var(--color-champanhe);
+  color: var(--color-tinta);
+  &::before {
+    background: var(--color-marfim);
+  }
+}
+
+.botao-tinta {
+  background: var(--color-tinta);
+  color: var(--color-marfim);
+  &::before {
+    background: #35302a;
+  }
+}
+
+@media (hover: hover) {
+  .botao:hover {
+    &::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    & .seta {
+      transform: translateX(0.4rem);
+    }
+  }
+  .botao-linha:hover {
+    color: var(--color-tinta);
+  }
+}
+
+.elo {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 0.2em;
+  transition: background-size 0.5s var(--ease-saida);
+}
+
+@media (hover: hover) {
+  .elo:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* ---------- Entradas ao rolar ----------
+   Só escondem conteúdo quando há JavaScript (html.js) para revelá-lo. */
+
+.js [data-r] {
+  transition:
+    opacity 1s var(--ease-saida) var(--atraso, 0ms),
+    transform 1.1s var(--ease-saida) var(--atraso, 0ms),
+    clip-path 1.3s var(--ease-saida) var(--atraso, 0ms);
+}
+
+.js [data-r="sobe"]:not(.visto) {
+  opacity: 0;
+  transform: translateY(1.75rem);
+}
+
+.js [data-r="cortina"] {
+  clip-path: inset(0 0 0 0);
+}
+
+.js [data-r="cortina"]:not(.visto) {
+  clip-path: inset(100% 0 0 0);
+}
+
+.js [data-r="cortina"] img,
+.js [data-r="cortina"] video {
+  transition: scale 1.7s var(--ease-saida) var(--atraso, 0ms);
+}
+
+.js [data-r="cortina"]:not(.visto) img,
+.js [data-r="cortina"]:not(.visto) video {
+  scale: 1.18;
+}
+
+.js [data-r="linhas"] > span {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+}
+
+.js [data-r="linhas"] > span > span {
+  display: block;
+  transition: transform 1.2s var(--ease-saida) calc(var(--atraso, 0ms) + var(--i, 0) * 90ms);
+}
+
+.js [data-r="linhas"]:not(.visto) > span > span {
+  transform: translateY(112%);
+}
+
+/* ---------- Abertura ---------- */
+
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-noite);
+  pointer-events: none;
+  animation: abertura-sai 0.9s var(--ease-cortina) 1.15s forwards;
+
+  & path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      traca 1.05s var(--ease-cortina) forwards,
+      preenche 0.35s ease-out 0.8s forwards;
+  }
+}
+
+html:not(.js) .abertura,
+html.ja-abriu .abertura {
+  display: none;
+}
+
+@keyframes traca {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes preenche {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes abertura-sai {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* ---------- Capa ---------- */
+
+.capa-cena {
+  opacity: 0;
+  scale: 1.07;
+  transition:
+    opacity 1.4s ease-in-out,
+    scale 7s linear;
+
+  &[data-ativa="true"] {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@property --luz {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 130%;
+}
+
+/* A luz abre sobre a foto. É uma camada por cima: não recorta nem filtra o vídeo a cada quadro. */
+.capa-luz::after {
+  content: "";
+  position: absolute;
+  inset: -1.25rem;
+  pointer-events: none;
+  background: radial-gradient(circle at 55% 45%, transparent var(--luz), var(--color-noite) calc(var(--luz) + 35%));
+  animation: acende 2.6s var(--ease-saida) var(--espera, 1.2s) both;
+}
+
+@keyframes acende {
+  from {
+    --luz: -35%;
+  }
+  to {
+    --luz: 130%;
+    visibility: hidden;
+  }
+}
+
+.capa-linha > span {
+  display: block;
+  animation: linha-sobe 1.25s var(--ease-saida) calc(var(--espera, 1.2s) + var(--i) * 110ms) backwards;
+}
+
+.capa-surge {
+  animation: surge 1.1s var(--ease-saida) calc(var(--espera, 1.2s) + 520ms) backwards;
+}
+
+html.ja-abriu {
+  --espera: 0.1s;
+}
+
+@keyframes linha-sobe {
+  from {
+    transform: translateY(115%);
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes enche {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.fio-rolagem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-champanhe);
+  animation: escorre 2.4s var(--ease-cortina) infinite;
+}
+
+@keyframes escorre {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
+  60% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Troca de textos na vitrine ---------- */
+
+.troca > * {
+  animation: surge 0.7s var(--ease-saida) calc(var(--i, 0) * 55ms) backwards;
+}
+
+/* ---------- Menu ---------- */
+
+.menu {
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.7s var(--ease-cortina),
+    visibility 0s 0.7s;
+
+  &[data-aberto="true"] {
+    visibility: visible;
+    clip-path: inset(0);
+    transition:
+      clip-path 0.8s var(--ease-cortina),
+      visibility 0s;
+  }
+
+  & .menu-item > span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 0.4s var(--ease-cortina);
+  }
+
+  &[data-aberto="true"] .menu-item > span {
+    transform: none;
+    transition: transform 0.9s var(--ease-saida) calc(0.25s + var(--i) * 60ms);
+  }
+}
+
+/* ---------- Transição entre páginas ---------- */
+
+::view-transition-group(*) {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+::view-transition-old(.pagina) {
+  animation: vt-sai 0.35s ease-in both;
+}
+
+::view-transition-new(.pagina) {
+  animation: vt-entra 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+@keyframes vt-sai {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-entra {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* A foto entra ampliada: sem este corte ela alarga a página no celular. */
+[data-r="cortina"] {
+  overflow: clip;
+}
+
+/* ---------- Menos movimento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .abertura {
+    display: none;
+  }
+
+  .js [data-r]:not(.visto),
+  .js [data-r="linhas"]:not(.visto) > span > span {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- Mosaico do Instagram ---------- */
+
+.mosaico {
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 46vw;
+  grid-template-areas: "a b" "a c" "d d" "e f" "g f" "h h";
+}
+
+@media (min-width: 64rem) {
+  .mosaico {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 11.5vw;
+    grid-template-areas:
+      "a a a b b b b b c c c c"
+      "a a a b b b b b c c c c"
+      "a a a b b b b b d d d d"
+      "e e e e f f f f d d d d"
+      "e e e e f f f f g g g h"
+      "e e e e f f f f g g g h";
+  }
+}
+
+.aba {
+  flex-shrink: 0;
+  min-height: 2.75rem;
+  color: var(--color-cinza);
+  background: linear-gradient(var(--color-champanhe), var(--color-champanhe)) 0 calc(100% - 0.4rem) / 0% 1px no-repeat;
+  transition:
+    color 0.3s,
+    background-size 0.5s var(--ease-saida);
+
+  &[aria-pressed="true"],
+  &[aria-selected="true"] {
+    color: var(--color-marfim);
+    background-size: 100% 1px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-marfim);
+    }
+  }
+}
